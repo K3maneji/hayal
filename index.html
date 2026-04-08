@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Hayal | Крымскотатарский фольклорный ансамбль</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="overlay-bg"></div>
+
+<!-- КРАСИВАЯ НАВИГАЦИЯ -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h2>HAYAL</h2>
+            <p>крымскотатарский фольклорный ансамбль</p>
+        </div>
+        
+        <button class="burger" id="burgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#" data-page="home"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="#" data-page="news"><i class="fas fa-newspaper"></i> Новости</a></li>
+            <li><a href="#" data-page="bio"><i class="fas fa-users"></i> Биографии</a></li>
+            <li><a href="#" data-page="schedule"><i class="fas fa-calendar-alt"></i> Расписание</a></li>
+            <li><a href="#" data-page="apply"><i class="fas fa-pen-alt"></i> Заявка</a></li>
+            <li><a href="#" data-page="gallery"><i class="fas fa-images"></i> Галерея</a></li>
+            <li><a href="#" data-page="faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="container">
+    <div id="home-page" class="page">
+        <h1>Hayal — душа крымскотатарского танца</h1>
+        <p class="section-sub">Танец, вокал, традиции. Сохраняем наследие и вдохновляем новые поколения.</p>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="https://avatars.mds.yandex.net/i?id=80a57dfd82ce629f658bd1401dd37dcbbd67ce37-5320607-images-thumbs&n=13" alt="Выступление"></div>
+                <div class="swiper-slide"><img src="https://avatars.mds.yandex.net/i?id=74c8cc9097f6b8ca6377242417a9296d_l-5300128-images-thumbs&n=13" alt="Репетиция"></div>
+                <div class="swiper-slide"><img src="https://www.crimeantatars.club/wp-content/uploads/2024/07/Start.00_00_19_00.Still001.jpg" alt="Костюмы"></div>
+                <div class="swiper-slide"><img src="https://www.crimeantatars.club/wp-content/uploads/2022/12/Epizod-23.00_10_17_02.Still018.jpg" alt="Концерт"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+        <div style="background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); border-radius: 24px; padding: 20px;">
+            <h2>О коллективе</h2>
+            <p>Ансамбль «Hayal» основан в ? году. Мы объединяем талантливую молодежь и мастеров народного танца, вокала. Популяризируем крымскотатарскую культуру, передаем традиции через хореографию и песню.</p>
+        </div>
+    </div>
+
+    <div id="news-page" class="page">
+        <h1>Новости ансамбля</h1>
+        <div class="news-grid" id="news-container"></div>
+    </div>
+
+    <div id="bio-page" class="page">
+        <h1>Наставники и ученики</h1>
+        <div class="biography-grid" id="bio-container"></div>
+    </div>
+
+    <div id="schedule-page" class="page">
+        <h1>Расписание занятий</h1>
+        <div class="branch-selector" id="branch-buttons"></div>
+        <div class="schedule-card" id="schedule-details"></div>
+    </div>
+
+    <div id="apply-page" class="page">
+        <h1>Заявка на вступление</h1>
+        <p>Заполните анкету, и мы свяжемся с вами!</p>
+        <form id="applyForm">
+            <div class="form-group"><input type="text" id="parentName" placeholder="Ваше ФИО (родитель/законный представитель)" required></div>
+            <div class="form-group"><input type="text" id="childName" placeholder="ФИО ребенка (участника)" required></div>
+            <div class="form-group"><input type="number" id="age" placeholder="Возраст ребенка (участника)" required></div>
+            <div class="form-group"><input type="text" id="contacts" placeholder="Контакты: Telegram, Instagram, номер телефона" required></div>
+            <div class="form-group">
+                <select id="branch" required>
+                    <option value="">Выберите филиал</option>
+                    <option>Симферополь</option><option>Зуя</option><option>Скалистое</option>
+                    <option>Новожиловка</option><option>Солнечногорское</option><option>Октябрьское</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select id="direction" required>
+                    <option value="">Выберите направление</option>
+                    <option>танцы</option><option>вокал</option><option>вокал+танцы</option>
+                </select>
+            </div>
+            <div class="form-group"><textarea id="message" rows="3" placeholder="Сообщение (пожелания, опыт, вопрос)"></textarea></div>
+            <button type="submit">Отправить заявку <i class="fas fa-paper-plane"></i></button>
+            <p id="formMessage" style="margin-top: 12px;"></p>
+        </form>
+    </div>
+
+    <div id="gallery-page" class="page">
+        <h1>Фото и видео</h1>
+        <div class="gallery-grid" id="gallery-container"></div>
+    </div>
+
+    <div id="faq-page" class="page">
+        <h1>Часто задаваемые вопросы</h1>
+        <div class="faq-container" id="faq-container"></div>
+    </div>
+</main>
+<footer><p>© 2026 Фольклорный ансамбль «Hayal» | Крымскотатарское наследие</p></footer>
+
+<div id="bioModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 id="modalName"></h3>
+        <p id="modalFullInfo"></p>
+    </div>
+</div>
+
+<script src="/js/script.js" type="module">
+</script>
+</body>
+</html>
